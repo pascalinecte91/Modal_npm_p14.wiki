@@ -47,12 +47,21 @@ Une fois que vous avez rempli ces informations, un fichier `package.json` sera c
 
 6. Publiez votre plugin : Une fois que vous êtes prêt à publier votre plugin, exécutez la commande suivante dans votre terminal :
 
-```
-npm publish
+```bash
+npm publish // payant
+npm publish --access public  // gratuit
 ```
 
-Cela va créer une nouvelle version de votre package et le publier sur npm. Assurez-vous d'avoir les droits appropriés pour publier le package sous votre nom d'utilisateur npm.
+7. Modifier votre plugin
 
-7. Mettez à jour votre plugin : Si vous souhaitez apporter des modifications à votre plugin après l'avoir publié, vous pouvez mettre à jour la version de votre package en modifiant le numéro de version dans votre `package.json`. Ensuite, exécutez à nouveau la commande `npm publish` pour publier la nouvelle version mise à jour.
+```bash
+npm run build
+git add .
+git commit -m "Mise à jour"
+git push
+npm version patch 
+npm publish --access public
+
+
 
 C'est tout ! Votre plugin est maintenant publié sur npm et peut être installé et utilisé par d'autres développeurs en utilisant la commande `npm install <nom-du-package>`. Assurez-vous de documenter correctement votre plugin et de fournir des instructions d'utilisation pour les utilisateurs potentiels.
