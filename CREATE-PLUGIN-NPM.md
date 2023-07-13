@@ -19,28 +19,77 @@ npm install --save <nom-du-package>
 ```
 
 Assurez-vous d'inclure toutes les dépendances nécessaires pour que votre plugin fonctionne correctement : 
-```
-Lorsque vous exécutez la commande `npm init`, vous serez invité à remplir les détails de votre projet. Voici les informations que vous devrez fournir :
 
-1. Nom du package : Il s'agit du nom de votre plugin. Choisissez un nom unique et descriptif pour votre plugin.
-
-2. Version : Indiquez la version initiale de votre plugin. Vous pouvez utiliser le format de version semver (par exemple, 1.0.0).
-
-3. Description : Fournissez une brève description de votre plugin. Cela aidera les utilisateurs à comprendre ce que fait votre plugin.
-
-4. Point d'entrée : Spécifiez le fichier principal de votre plugin. C'est généralement le fichier qui sera chargé lorsque votre plugin sera utilisé.
-
-5. Test command : Si vous avez des tests pour votre plugin, vous pouvez spécifier la commande pour les exécuter ici.
-
-6. Git repository : Si votre projet est hébergé sur un dépôt Git, vous pouvez spécifier l'URL du dépôt ici.
-
-7. Mots-clés : Ajoutez des mots-clés qui décrivent votre plugin. Cela aidera les utilisateurs à trouver votre plugin lorsqu'ils recherchent des fonctionnalités spécifiques.
-
-8. Auteur : Indiquez votre nom ou le nom de votre organisation en tant qu'auteur du plugin.
-
-9. Licence : Choisissez une licence pour votre plugin. Vous pouvez utiliser des licences open source courantes telles que MIT, Apache, etc.
+Lorsque vous exécutez la commande `npm init`, vous serez invité à remplir les détails de votre projet. 
 
 Une fois que vous avez rempli ces informations, un fichier `package.json` sera créé dans votre répertoire de projet. Ce fichier contient toutes les informations que vous avez fournies, ainsi que d'autres détails tels que les dépendances, les scripts, etc. C'est un fichier important pour votre projet, car il définit les paramètres et les détails de votre plugin.
+
+Voici les informations que vous devrez inscrire dans votre fichier package.json au minimum :
+Verifiez sur npm si le nom de votre plugin existe ou non !
+
+```json
+// package.json
+{
+// Nom du projet
+"name": "john_doe/nom_du_projet",
+"description": "Ce que fait le super projet en cours"
+
+// point d'entrée du nom_du_projet
+"main":"dist/index.js",
+"files":["dist", "README.md"], 
+"module":"dist/index.js",
+"repository": {
+    "type": "git",
+    "url": "https://github.com/Yan-Coquoz/Mes_modules"
+  },
+
+// Les fichiers a publier
+"scripts": {
+    "start": "react-scripts start",
+    "build": "rm -rf dist && NODE_ENV=production babel src/lib --out-dir dist --copy-files --ignore __tests__,spec.js,test.js,__snapshots__",  
+    "clean": "rm -rf dist coverage",
+    "clean:fix": "rm -rf node_modules coverage build dist docs package-lock.json",
+}
+"devDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}
+```
+5. configuration eslint
+
+```json
+{
+  "env": {
+    "browser": true,
+    "es2021": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended"
+  ],
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "plugins": ["react"],
+  "rules": {
+    "react-hooks/exhaustive-deps": "off",
+    "quotes": ["error", "double"],
+    "semi": ["error", "always"]
+  }
+}
+```
+
 
 5. Vérifiez votre package : Avant de publier votre plugin, assurez-vous de vérifier que tout fonctionne correctement. Exécutez des tests, vérifiez les erreurs potentielles et assurez-vous que votre code est prêt à être utilisé par d'autres développeurs.
 ```
